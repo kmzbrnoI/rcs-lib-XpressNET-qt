@@ -229,6 +229,9 @@ void RcsXn::loadConfig(const QString &filename) {
 	xnconfig.outInterval = s["XN"]["outIntervalMs"].toUInt(&ok);
 	if (!ok)
 		throw QStrException("outIntervalMs invalid type!");
+	xnconfig.keepAliveInterval = s["XN"]["keepAliveIntervalSec"].toUInt(&ok);
+	if (!ok)
+		throw QStrException("keepAliveIntervalSec invalid type!");
 	this->xn.setConfig(xnconfig);
 
 	try {
